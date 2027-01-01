@@ -1,0 +1,55 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// Tests that start the real game client: gradle runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'mineboundsmenu-gametest'
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// The mods that the menu is for, so the in-game test also runs with the real ones. See build.yml.
+	gametestRuntimeOnly fileTree(dir: 'trial-mods', include: '*.jar')
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+	// The repository that the auto-updater reads releases from, set by GitHub Actions.
+	def repo = System.getenv("GITHUB_REPOSITORY") ?: ""
+	inputs.property "repo", repo
+	filesMatching("mineboundsmenu-build.properties") {
+		expand "repo": repo
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.named('check') {
+	dependsOn 'gametestClasses'
+}
+
+// Everything is tested in the game; there are no JUnit tests to discover.
+tasks.named("test") {
+	enabled = false
+}
