@@ -50,20 +50,27 @@ jobs:
           7z x mesa/*.7z -omesa > /dev/null
           cp mesa/x64/*.dll "$JAVA_HOME/bin/"
           echo "GALLIUM_DRIVER=llvmpipe" >> "$GITHUB_ENV"
-      # TEMPORARY: the other mods' branches instead of their releases.
+      # The menu has to work with what players have. MineBounds Drops is left out because it needs JEI.
       - name: Get the other mods
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir trial-mods
-          for repo in Minecraft-Charge-Tracker mining-xp-hud progress-hud echo-mine-waypoint minebounds-drop-hud minebounds-map; do
-            git clone -q --depth 1 -b claude/project-thread-4ddkqo "https://github.com/GamblingAsian/$repo" "$RUNNER_TEMP/$repo"
-            dir="$RUNNER_TEMP/$repo"; [ -f "$dir/build.gradle" ] || dir="$dir/progress-hud"
-            ./gradlew -p "$dir" jar --console=plain
-            rm -f "$dir"/build/libs/*-sources.jar
-            cp "$dir"/build/libs/*.jar trial-mods/
+          for repo in Minecraft-Charge-Tracker mining-xp-hud progress-hud echo-mine-waypoint minebounds-drop-hud minebounds-map \
+              minebounds-chest-search; do
+            gh release download --repo "GamblingAsian/$repo" --pattern '*.jar' --dir trial-mods
           done
+          rm -f trial-mods/*-sources.jar
           ls trial-mods
       - name: Test the mod in the game
         run: ./gradlew runClientGameTest --console=plain
+      # TEMPORARY
+      - name: Print screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          for f in build/run/clientGameTest/screenshots/*.png; do
+            magick "$f" -quality 80 shot.jpg
+            echo "SHOT $(basename "$f") $(base64 -w0 shot.jpg)"
+          done
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

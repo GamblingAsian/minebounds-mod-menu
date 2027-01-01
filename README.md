@@ -23,7 +23,7 @@ The mods also keep their own keys, commands and settings screens.
 ## Which mods
 
 The menu finds every installed GamblingAsian mod by itself. These show their settings in it from the version named here:
-Charge Tracker 1.5.0, Mining XP HUD 1.7.0, Progress HUD (releases since 2027-01-01), Echo Mine Waypoint 1.3.0, MineBounds
+Charge Tracker 1.5.0, Mining XP HUD 1.7.0, Progress HUD 1.0.43, Echo Mine Waypoint 1.3.0, MineBounds
 Drop HUD 1.2.0 and MineBounds Map 1.8.0. MineBounds Drops and Chest Search have no settings.
 
 `/updateallmods` came from Charge Tracker. Since 1.5.0, Charge Tracker only adds the command when this mod is not installed.
@@ -65,5 +65,5 @@ The menu leaves out types it doesn't know. While its screen for moving HUDs is o
 
 The mod checks this repository's releases at launch, downloads a newer jar and swaps it in when the game closes. To send a
 change to players, raise `version` in `gradle.properties`: once it is on the main branch and the tests pass, it is released.
-The in-game test runs on Windows together with the newest release of every other mod. To build on your own computer:
+The in-game test runs on Windows together with the newest releases of the other mods, except MineBounds Drops, which needs JEI. To build on your own computer:
 `./gradlew build` with JDK 25.
