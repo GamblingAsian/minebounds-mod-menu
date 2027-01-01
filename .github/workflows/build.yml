@@ -63,14 +63,6 @@ jobs:
           ls trial-mods
       - name: Test the mod in the game
         run: ./gradlew runClientGameTest --console=plain
-      # TEMPORARY
-      - name: Print screenshots
-        if: ${{ !cancelled() }}
-        run: |
-          for f in build/run/clientGameTest/screenshots/*.png; do
-            magick "$f" -quality 80 shot.jpg
-            echo "SHOT $(basename "$f") $(base64 -w0 shot.jpg)"
-          done
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

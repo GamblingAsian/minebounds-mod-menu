@@ -237,7 +237,7 @@ public final class ModMenuGameTest implements FabricClientGameTest {
 		check("the command reaches the made-up mod", updates.get() == 1);
 		command("mbmenu");
 		context.waitForScreen(MenuScreen.class);
-		click("Update all mods");
+		click("Update all");
 		context.waitForScreen(null);
 		check("and so does the button", updates.get() == 2);
 		context.takeScreenshot("update-all");

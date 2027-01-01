@@ -15,7 +15,7 @@ Fabric Loader 0.20.1+ and Fabric API for 26.4.1. Minecraft 26.4.1 needs Java 25.
 | Open the menu | `F8` (change it under Options > Controls) or `/mbmenu` |
 | Change a mod's settings | Click the mod on the left |
 | Move the HUDs | "Move HUDs": drag a HUD to move it, scroll on it to change its size. Only HUDs that are on show up |
-| Update all mods | "Update all mods" or `/updateallmods` |
+| Update all mods | "Update all" or `/updateallmods` |
 | Update only this mod | `/updatemodmenu` |
 
 The mods also keep their own keys, commands and settings screens.

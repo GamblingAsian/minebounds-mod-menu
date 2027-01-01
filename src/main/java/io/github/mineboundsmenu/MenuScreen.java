@@ -77,7 +77,7 @@ final class MenuScreen extends Screen {
 
 		int width = (this.width - MARGIN * 2 + GAP) / 4;
 		bottom(0, width, "Move HUDs", () -> minecraft.gui.setScreen(new MoveHudsScreen(this)));
-		bottom(1, width, "Update all mods", () -> {
+		bottom(1, width, "Update all", () -> {
 			onClose();
 			minecraft.player.connection.sendCommand(UpdateAllCommand.NAME);
 		});
