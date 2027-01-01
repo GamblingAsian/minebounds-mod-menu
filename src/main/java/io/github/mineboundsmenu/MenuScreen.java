@@ -25,6 +25,8 @@ final class MenuScreen extends Screen {
 	private static final int WHITE = 0xFFFFFFFF;
 	private static final int GOLD = 0xFFFFD24A;
 	private static final int GRAY = 0xFFA0A0A0;
+	/** Where the settings go that are scrolled out of view. */
+	private static final int OFF_SCREEN = -1000;
 	/** These really have nothing to set. */
 	private static final List<String> WITHOUT_SETTINGS = List.of("mineboundsdrops", "chestsearch");
 
@@ -173,8 +175,8 @@ final class MenuScreen extends Screen {
 
 		for (Row row : rows) {
 			if (row.widget() != null) {
-				row.widget().setY(TOP + row.y() - scroll);
-				row.widget().visible = inside(row.widget().getY(), 20);
+				int y = TOP + row.y() - scroll;
+				row.widget().setY(inside(y, 20) ? y : OFF_SCREEN);
 			}
 		}
 	}

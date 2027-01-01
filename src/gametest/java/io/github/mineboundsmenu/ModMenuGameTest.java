@@ -265,7 +265,7 @@ public final class ModMenuGameTest implements FabricClientGameTest {
 	private double[] find(String text) {
 		return context.computeOnClient(client -> client.gui.screen().children().stream()
 				.filter(AbstractWidget.class::isInstance).map(AbstractWidget.class::cast)
-				.filter(widget -> widget.visible && widget.getMessage().getString().startsWith(text)).findFirst()
+				.filter(widget -> widget.getY() >= 0 && widget.getMessage().getString().startsWith(text)).findFirst()
 				.map(widget -> new double[] {widget.getX(), widget.getY(), widget.getWidth()}).orElse(null));
 	}
 
