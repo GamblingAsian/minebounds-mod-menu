@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "mineboundsmenu-gametest",
+  "version": "1.0.0",
+  "name": "Zz Test Mod",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["io.github.mineboundsmenu.ModMenuGameTest"],
+    "gamblingasian:menu": ["io.github.mineboundsmenu.TestPage"]
+  },
+  "custom": { "gamblingasian:update_command": "updategametest" },
+  "depends": { "mineboundsmenu": "*" }
+}

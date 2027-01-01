@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "mineboundsmenu",
+  "version": "${version}",
+  "name": "MineBounds Mod Menu",
+  "description": "One menu for the settings, HUDs and updates of all the MineBounds mods.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.mineboundsmenu.ModMenuClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "custom": {
+    "gamblingasian:update_command": "updatemodmenu"
+  }
+}
